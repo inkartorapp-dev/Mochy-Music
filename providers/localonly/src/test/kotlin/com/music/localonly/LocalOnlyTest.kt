@@ -27,6 +27,7 @@ class LocalOnlyTest {
         assertFalse(LocalOnly.isBlocked("https://lyrics.paxsenix.org/apple-music/search"))
         assertFalse(LocalOnly.isBlocked("https://auth.deezer.com/login/anonymous"))
         assertFalse(LocalOnly.isBlocked("https://itunes.apple.com/search?term=x"))
+        assertFalse(LocalOnly.isBlocked("https://amp.shazam.com/discovery/v5/en/US/android/-/tag/x"))
     }
 
     @Test

@@ -49,6 +49,8 @@ object LocalOnly {
         "wikidata.org",
         // artist images, genres and cover search
         "itunes.apple.com",
+        // song recognition: the clip is sent here to be matched, the user asked for it to stay working
+        "amp.shazam.com",
     )
 
     // Last.fm: only the read-only calls, never scrobbling, loving or signing in
