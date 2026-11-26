@@ -231,6 +231,18 @@ extensions.configure<ApplicationExtension> {
         System.getenv("KEY_PASSWORD") != null &&
         file("keystore/release.keystore").exists()
 
+    // a release assembled on CI must never fall back to the debug key. Checked on the task graph, so
+    // a CI debug build (which needs no release key) still configures and runs as before.
+    gradle.taskGraph.whenReady { graph ->
+        val onCi = System.getenv("CI") == "true"
+        val releaseAssembly = Regex("^(assemble|bundle).*Release$")
+        if (onCi && !hasReleaseSigning && graph.allTasks.any { it.project == project && releaseAssembly.matches(it.name) }) {
+            throw GradleException(
+                "Release build on CI without the release keystore secrets (STORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD, keystore/release.keystore). Refusing to sign with the debug key."
+            )
+        }
+    }
+
     signingConfigs {
         create("persistentDebug") {
             storeFile = file("persistent-debug.keystore")

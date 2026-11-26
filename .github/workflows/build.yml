@@ -58,6 +58,10 @@ jobs:
         run: |
           ./gradlew assembleUniversalFossDebug --no-configuration-cache --console=plain --warning-mode summary
 
+      # same unit tests as build_pr.yml, so a direct push to main is not less checked than a pull request
+      - name: Unit tests
+        run: ./gradlew --console=plain :app:testUniversalFossDebugUnitTest testDebugUnitTest --warning-mode summary
+
       - name: Upload Debug APK
         uses: actions/upload-artifact@v4
         with:
