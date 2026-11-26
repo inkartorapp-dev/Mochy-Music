@@ -30,11 +30,12 @@ NIGHTLY_NUMBER=""
 
 BETA_NOTICE_FILE="app/src/main/kotlin/com/mochyy/mochymusic/ui/screens/beta/BetaNoticeScreen.kt"
 
+# the base version, e.g. 8.5.0.0, from the default in app/build.gradle.kts
+read_base_version() {
+    grep 'mochyDefaultVersionName = ' app/build.gradle.kts | head -n 1 | sed 's/.*mochyDefaultVersionName = "\(.*\)".*/\1/' | sed 's/ build#.*//'
+}
+
 cleanup() {
-    # a nightly's fourth number only lives for its own build
-    if [ -n "$NIGHTLY_NUMBER" ] && [ -n "$BASE_VERSION" ] && [ -n "$BUILD_ATTEMPT" ]; then
-        sed_in_place "s/versionName = \".*\"/versionName = \"$BASE_VERSION build#$BUILD_ATTEMPT\"/g" app/build.gradle.kts
-    fi
     if [ "$IS_CUSTOM_BUILD" = true ]; then
         echo ""
         echo "Restoring original build files after custom build..."
@@ -161,21 +162,22 @@ if [ "$SKIP_BUILD" = false ]; then
 
     if [ -n "$CHANGE_VERSION" ]; then
         echo "Changing base app version to $CHANGE_VERSION..."
-        sed_in_place "s/versionName = \".*\"/versionName = \"$CHANGE_VERSION\"/g" app/build.gradle.kts
+        sed_in_place "s/mochyDefaultVersionName = \".*\"/mochyDefaultVersionName = \"$CHANGE_VERSION\"/g" app/build.gradle.kts
     fi
 
     # read base version
-    BASE_VERSION=$(grep 'versionName =' app/build.gradle.kts | head -n 1 | sed 's/.*versionName = "\(.*\)".*/\1/' | sed 's/ build#.*//')
+    BASE_VERSION=$(read_base_version)
 
-    # update version name, a nightly gets its fourth number for this build only (cleanup puts it back)
+    # the version for this build goes to Gradle as a property, so app/build.gradle.kts is not rewritten per build.
+    # a nightly gets its fourth number for this build only
     VERSION_LABEL="$BASE_VERSION"
-    GRADLE_FLAGS=""
+    GRADLE_FLAGS=()
     if [ -n "$NIGHTLY_NUMBER" ]; then
         VERSION_LABEL="$BASE_VERSION.$NIGHTLY_NUMBER"
-        GRADLE_FLAGS="-Pnightly=true"
+        GRADLE_FLAGS+=("-Pnightly=true")
         echo "Building nightly $VERSION_LABEL..."
     fi
-    sed_in_place "s/versionName = \".*\"/versionName = \"$VERSION_LABEL build#$BUILD_ATTEMPT\"/g" app/build.gradle.kts
+    GRADLE_FLAGS+=("-PmochyVersionName=$VERSION_LABEL build#$BUILD_ATTEMPT")
 
     # update beta notice
     if [ -f "$BETA_NOTICE_FILE" ]; then
@@ -205,7 +207,7 @@ if [ "$SKIP_BUILD" = false ]; then
     fi
 
     # run gradle build
-    ./gradlew $TASK $GRADLE_FLAGS
+    ./gradlew $TASK "${GRADLE_FLAGS[@]}"
 
     # clean old apks
     OUTPUT_DIR="apk-generated"
@@ -216,7 +218,7 @@ if [ "$SKIP_BUILD" = false ]; then
 else
     echo "Skipping compilation (--install-only/--no-compile requested for $VARIANT variant)..."
     BUILD_ATTEMPT=$(cat "$BUILD_ATTEMPT_FILE")
-    BASE_VERSION=$(grep 'versionName =' app/build.gradle.kts | head -n 1 | sed 's/.*versionName = "\(.*\)".*/\1/' | sed 's/ build#.*//')
+    BASE_VERSION=$(read_base_version)
     VERSION_LABEL="$BASE_VERSION"
     [ -n "$NIGHTLY_NUMBER" ] && VERSION_LABEL="$BASE_VERSION.$NIGHTLY_NUMBER"
 fi

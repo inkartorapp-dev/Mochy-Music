@@ -29,6 +29,7 @@ import java.io.DataOutputStream
 import java.io.IOException
 import java.net.InetSocketAddress
 import java.security.SecureRandom
+import java.security.cert.CertificateException
 import java.security.cert.X509Certificate
 import java.util.concurrent.atomic.AtomicInteger
 import javax.net.ssl.SSLContext
@@ -36,7 +37,13 @@ import javax.net.ssl.SSLSocket
 import javax.net.ssl.X509TrustManager
 
 /** a chromecast, google tv or nest speaker driven over the cast protocol itself, no play services (docs/notes/cast.md) */
-class ChromecastRenderer(val host: String, private val port: Int) : RemoteRenderer {
+class ChromecastRenderer(
+    val host: String,
+    private val port: Int,
+    // the device's id from discovery and the store its certificate is pinned in; without them nothing is pinned
+    private val deviceId: String? = null,
+    private val pins: CastCertificatePins? = null,
+) : RemoteRenderer {
 
     private val _state = MutableStateFlow(RemoteState())
     override val state: StateFlow<RemoteState> = _state.asStateFlow()
@@ -59,7 +66,13 @@ class ChromecastRenderer(val host: String, private val port: Int) : RemoteRender
     @Volatile private var seekGuardUntil = 0L
 
     override suspend fun connect() = withContext(Dispatchers.IO) {
-        val tls = SSLContext.getInstance("TLS").apply { init(null, arrayOf(AnyCertificate), SecureRandom()) }
+        val id = deviceId
+        val store = pins
+        val trust = CastCertificateTrust(
+            expectedSha256 = if (id != null) store?.pinned(id) else null,
+            onFirstSeen = { fingerprint -> if (id != null) store?.pin(id, fingerprint) },
+        )
+        val tls = SSLContext.getInstance("TLS").apply { init(null, arrayOf(trust), SecureRandom()) }
         val s = tls.socketFactory.createSocket() as SSLSocket
         s.connect(InetSocketAddress(host, port), ConnectTimeoutMs)
         s.startHandshake()
@@ -303,11 +316,26 @@ class ChromecastRenderer(val host: String, private val port: Int) : RemoteRender
     }
 }
 
-// a chromecast signs with its own device certificate, not one a public authority vouches for, so on the home network any certificate is taken
-@SuppressLint("CustomX509TrustManager", "TrustAllX509TrustManager")
-private object AnyCertificate : X509TrustManager {
+// a chromecast signs with its own device certificate, not one a public authority vouches for, so the
+// usual chain check can't pass. Instead the first certificate a device shows is remembered (trust on
+// first use) and any later different one is refused, so another box on the home network can't take its place.
+@SuppressLint("CustomX509TrustManager")
+internal class CastCertificateTrust(
+    private val expectedSha256: String?,
+    private val onFirstSeen: (String) -> Unit,
+) : X509TrustManager {
     override fun checkClientTrusted(chain: Array<out X509Certificate>?, authType: String?) = Unit
-    override fun checkServerTrusted(chain: Array<out X509Certificate>?, authType: String?) = Unit
+
+    override fun checkServerTrusted(chain: Array<out X509Certificate>?, authType: String?) {
+        val leaf = chain?.firstOrNull() ?: throw CertificateException("cast device sent no certificate")
+        val fingerprint = CastCertificatePins.fingerprint(leaf)
+        if (expectedSha256 == null) {
+            onFirstSeen(fingerprint)
+        } else if (!expectedSha256.equals(fingerprint, ignoreCase = true)) {
+            throw CertificateException("cast device certificate changed since it was first seen")
+        }
+    }
+
     override fun getAcceptedIssuers(): Array<X509Certificate> = emptyArray()
 }
 

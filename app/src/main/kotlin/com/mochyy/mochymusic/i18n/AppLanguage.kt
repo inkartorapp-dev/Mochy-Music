@@ -35,6 +35,11 @@ internal fun uiLocaleFallbacks(locale: Locale): List<Locale> =
     if (locale == Locale.ENGLISH) listOf(Locale.ENGLISH) else listOf(locale, Locale.ENGLISH)
 
 object AppLanguage {
+    // the saved choice for Android below 13, kept in memory. Activities read it while they are
+    // being created (attachBaseContext, on the main thread), so they must not wait on DataStore.
+    // initialize() fills it in from Application.onCreate, before any Activity exists.
+    @Volatile private var storedSelection: String? = null
+
     /** The device language, not the app's override. */
     fun systemLocale(context: Context): Locale {
         val locales = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -51,11 +56,13 @@ object AppLanguage {
             val locales = context.getSystemService(LocaleManager::class.java).applicationLocales
             return if (locales.isEmpty) SYSTEM_DEFAULT else locales[0]?.toLanguageTag() ?: SYSTEM_DEFAULT
         }
-        // Read the store itself, not the asynchronous UI cache: Activity recreation may follow
-        // immediately after a completed edit, before the cache's collector has caught up.
-        return runBlocking(Dispatchers.IO) {
+        storedSelection?.let { return it }
+        // Fallback only: normally initialize() has already filled the cache.
+        val value = runBlocking(Dispatchers.IO) {
             context.applicationContext.dataStore.data.first()[AppLanguageKey] ?: SYSTEM_DEFAULT
         }
+        storedSelection = value
+        return value
     }
 
     private fun uiLocales(context: Context): LocaleList {
@@ -75,6 +82,12 @@ object AppLanguage {
      * Android's per-app setting is then the only authority on 13+, including system Settings.
      */
     fun initialize(application: Application) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            // one read at app start, so later Activity creation never blocks on it
+            storedSelection = runBlocking(Dispatchers.IO) {
+                application.dataStore.data.first()[AppLanguageKey] ?: SYSTEM_DEFAULT
+            }
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             val prefs = runBlocking(Dispatchers.IO) { application.dataStore.data.first() }
             if (prefs[migratedToPlatformKey] != true) {
@@ -117,6 +130,7 @@ object AppLanguage {
                 }
             }, 1_000L)
         } else {
+            storedSelection = tag
             activity.applicationContext.dataStore.edit { it[AppLanguageKey] = tag }
             refreshApplicationResources(activity.applicationContext)
             activity.recreate()

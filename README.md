@@ -19,8 +19,9 @@
   </a>
   <a href="https://github.com/realidkroo/mochy-music/network/members">
     <img src="https://shieldcn.dev/github/forks/realidkroo/mochy-music.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=1e1e2e&labelTextColor=ffffff&color=313244&valueColor=ffffff&logoColor=89b4fa" alt="Forks">
-      <a href="https://github.com/realidkroo/mochy-music/releases">
-    <img src="https://shieldcn.dev/badge/Android-8.0%2B-313244.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=1e1e2e&labelTextColor=ffffff&color=313244&valueColor=ffffff&logo=android&logoColor=94e2d5" alt="Android 8.0+">
+  </a>
+  <a href="https://github.com/realidkroo/mochy-music/releases">
+    <img src="https://shieldcn.dev/badge/Android-7.0%2B-313244.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=1e1e2e&labelTextColor=ffffff&color=313244&valueColor=ffffff&logo=android&logoColor=94e2d5" alt="Android 7.0+">
   </a>
   <a href="https://github.com/realidkroo/mochy-music/releases/latest">
     <img src="https://shieldcn.dev/github/release/realidkroo/mochy-music.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=1e1e2e&labelTextColor=ffffff&color=313244&valueColor=ffffff&logoColor=cba6f7" alt="Release">
@@ -31,8 +32,6 @@
   <a href="https://discord.gg/4DAafDMxZb">
   <img src="https://shieldcn.dev/badge/Discord-Join%20Server-313244.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=1e1e2e&labelTextColor=ffffff&color=313244&valueColor=ffffff&logo=discord&logoColor=b4befe" alt="Mochy's Bar">
 </a>
-
-</a>
 </p>
 </div>
 
@@ -42,7 +41,7 @@
 
 ---
 
-## Hhhh-how to install? :3
+## How to install? :3
 
 1. On your phone, open the [latest release](https://github.com/realidkroo/mochy-music/releases/latest).
 2. Download the `.apk` that matches your phone. If you are not sure, pick **arm64**, that is almost every phone from the last 8 years. The **universal** one works everywhere but is bigger.
@@ -59,7 +58,7 @@ Updating works the same way: install the new apk over the old one and your libra
 
 ---
 
-## Some Prview 
+## Some Preview 
 
 <img width="1799" height="927" alt="Frame 289" src="https://github.com/user-attachments/assets/c4c122ed-b86c-44e4-a618-417f5287bc98" />
 <img width="1799" height="927" alt="Frame 287" src="https://github.com/user-attachments/assets/186be8ac-ff3e-4e2a-ab7e-ae80bc9da7e7" />
@@ -130,7 +129,7 @@ You only need this if you want to change the code. If you just want to use the a
 ### What you need
 - A Mac, Linux or Windows computer with screen
 - [Android Studio](https://developer.android.com/studio) (latest stable). It brings JDK 21 and the Android SDK with it
-- Android SDK 36 and NDK `27.0.12077973`. Android Studio offers to download both the first time you open the project
+- Android SDK 37 and NDK `27.0.12077973`. Android Studio offers to download both the first time you open the project
 - About 10 gb free disk space, the first build downloads a lottt
 - A phone with USB debugging on, or an emulator.
 
@@ -186,10 +185,13 @@ Want to send a fix? Read [CONTRIBUTING](.github/CONTRIBUTING.md) first.
 ## How to build module?
 im working on it wait
 
+> [!WARNING]
+> A module is third-party code. Once installed, it runs inside Mochy with the same access the app has, including your library, your saved sign-ins and the network. Mochy checks modules for risky patterns before it loads them, but that check is a heuristic, not a guarantee. Only install modules from sources you trust.
+
 ---
 ## Wants to help? bug report? report it on issues!
 
-Or read contribute.md there
+Or read [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md) there
 
 ---
 ## Disclaimer

@@ -90,6 +90,8 @@ app/persistent-debug.keystore
 /jadx.zip
 
 # Misc
+# build.sh backups made during a custom (-g) build, restored when it finishes
+*.bak
 *.py
 !scripts/*.py
 !tools/stage/*.py

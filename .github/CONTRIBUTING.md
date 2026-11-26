@@ -24,7 +24,7 @@ Yooo, thanks for wanting to help out. This thing is small, so the process here i
 1. **Fork and branch.** Use a short descriptive branch name, for example `fix/player-crash` or `feature/lyrics-sync`.
 2. **Keep it focused.** One fix or feature per pull request makes it much easier to review.
 3. **Match the surrounding code.** Follow the naming, structure and comment style of the files you are touching. Don't reformat code you aren't changing.
-4. **Check older devices.** Mochy supports Android 8.0+, so anything that uses a newer platform API needs an `SDK_INT` guard. Default arguments and property types count too, because they can load the class on old devices.
+4. **Check older devices.** Mochy supports Android 7.0+ (minSdk 24), so anything that uses a newer platform API needs an `SDK_INT` guard. Default arguments and property types count too, because they can load the class on old devices.
 5. **Don't trade features for speed.** Performance work should keep every existing animation, visual. Include before/after screenshots if you changed UI.
 6. **Test it.** Run it on a real device or an emulator, and run the unit tests if you touched logic that has them:
 

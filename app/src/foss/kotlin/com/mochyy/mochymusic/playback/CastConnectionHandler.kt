@@ -6,6 +6,7 @@ import android.content.Context
 import androidx.compose.runtime.Stable
 import androidx.media3.common.Player
 import com.mochyy.mochymusic.R
+import com.mochyy.mochymusic.cast.CastCertificatePins
 import com.mochyy.mochymusic.cast.CastDiscovery
 import com.mochyy.mochymusic.cast.CastMediaProxy
 import com.mochyy.mochymusic.cast.ChromecastRenderer
@@ -71,6 +72,7 @@ class CastConnectionHandler(
     data class CastTarget(val id: String, val name: String, val detail: String?)
 
     private val discovery = CastDiscovery(context)
+    private val certificatePins = CastCertificatePins(context)
     // defer proxy and http client setup until the user actually casts to a receiver
     @Volatile private var mediaProxyInit = false
     private val mediaProxy by lazy {
@@ -108,7 +110,7 @@ class CastConnectionHandler(
             if (renderer != null) endSession(stopReceiver = true)
             _isConnecting.value = true
             val next: RemoteRenderer = when (receiver) {
-                is FoundReceiver.Chromecast -> ChromecastRenderer(receiver.host, receiver.port)
+                is FoundReceiver.Chromecast -> ChromecastRenderer(receiver.host, receiver.port, receiver.id, certificatePins)
                 is FoundReceiver.Dlna -> DlnaRenderer(
                     avTransportUrl = receiver.avTransportUrl,
                     renderingControlUrl = receiver.renderingControlUrl,

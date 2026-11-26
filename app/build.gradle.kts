@@ -19,6 +19,17 @@ plugins {
     alias(libs.plugins.protobufPlugin)
 }
 
+// the version is kept here as the default. build.sh passes the one for each build as -PmochyVersionName
+// ("<base> build#<n>"), so a normal build doesn't rewrite this file. `-c` in build.sh still changes this default.
+val mochyDefaultVersionName = "8.5.0.0 build#1308"
+val mochyVersionName: String =
+    (findProperty("mochyVersionName") as String?)?.takeIf { it.isNotBlank() } ?: mochyDefaultVersionName
+
+// Android only installs an update whose version code is higher, so it follows the build number ("build#1308").
+// It never drops below 73, the code every earlier release used.
+fun versionCodeFor(name: String): Int =
+    Regex("build#(\\d+)").find(name)?.groupValues?.get(1)?.toIntOrNull()?.coerceAtLeast(73) ?: 73
+
 extensions.configure<ApplicationExtension> {
     namespace = "com.mochyy.mochymusic"
     compileSdk = 37
@@ -28,8 +39,8 @@ extensions.configure<ApplicationExtension> {
         applicationId = "com.mochyy.mochymusic"
         minSdk = 24
         targetSdk = 37
-        versionCode = 73
-        versionName = "8.5.0.0 build#1308"
+        versionCode = versionCodeFor(mochyVersionName)
+        versionName = mochyVersionName
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
@@ -41,7 +52,8 @@ extensions.configure<ApplicationExtension> {
         buildConfigField("String", "LASTFM_API_KEY", "\"$lastFmKey\"")
         buildConfigField("String", "LASTFM_SECRET", "\"$lastFmSecret\"")
 
-        // the module store key stays out of BuildConfig/DEX and goes straight into a generated native C++ header with a per-build mask
+        // the module store key stays out of BuildConfig/DEX and goes straight into a generated native C++ header with a per-build mask.
+        // Note: the mask is derived from values this script also knows, so it hides the key from casual extraction; it is not secrecy.
         val storeKey = localProperties.getProperty("MODULE_STORE_KEY") ?: System.getenv("MODULE_STORE_KEY") ?: ""
         val hasReleaseKeystore = System.getenv("STORE_PASSWORD") != null &&
             System.getenv("KEY_ALIAS") != null &&
