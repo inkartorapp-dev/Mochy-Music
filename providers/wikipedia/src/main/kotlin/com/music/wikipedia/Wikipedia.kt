@@ -1,5 +1,7 @@
 package com.music.wikipedia
 
+import com.music.localonly.localOnly
+
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -48,7 +50,7 @@ object Wikipedia {
 
     private val json = Json { ignoreUnknownKeys = true; isLenient = true }
     private val client by lazy {
-        OkHttpClient.Builder()
+        OkHttpClient.Builder().localOnly()
             .connectTimeout(8, TimeUnit.SECONDS)
             .readTimeout(12, TimeUnit.SECONDS)
             .build()

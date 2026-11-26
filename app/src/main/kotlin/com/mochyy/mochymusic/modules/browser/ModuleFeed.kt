@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.modules.browser
 
+import com.music.localonly.localOnly
+
 import android.content.Context
 import android.net.Uri
 import androidx.core.content.edit
@@ -102,7 +104,7 @@ class ModuleFeed @Inject constructor(
 ) {
     private val prefs = context.getSharedPreferences(PrefsName, Context.MODE_PRIVATE)
     private val client by lazy {
-        OkHttpClient.Builder()
+        OkHttpClient.Builder().localOnly()
             .dispatcher(com.mochyy.mochymusic.utils.AppProxy.dispatcher)
             .connectionPool(com.mochyy.mochymusic.utils.AppProxy.connectionPool)
             .followRedirects(false)

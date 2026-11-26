@@ -8,6 +8,7 @@ kotlin {
 }
 
 dependencies {
+    implementation(project(":providers:localonly"))
     implementation(libs.ktor.client.core)
     implementation(libs.ktor.client.okhttp)
     implementation(libs.ktor.client.content.negotiation)

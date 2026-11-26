@@ -24,6 +24,7 @@ kotlin {
 }
 
 dependencies {
+    implementation(project(":providers:localonly"))
     implementation(libs.ktor.client.okhttp)
     implementation(libs.ktor.serialization.json)
     implementation(libs.okhttp.dnsoverhttps)

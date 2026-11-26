@@ -1,5 +1,9 @@
 package com.music.musixmatch
 
+import com.music.localonly.blockedWebResponse
+
+import com.music.localonly.blockedByLocalOnly
+
 import android.annotation.SuppressLint
 import android.content.Context
 import android.net.Uri
@@ -165,6 +169,7 @@ internal object MusixmatchBrowser {
 
         // only the page itself and the bot check's script get through; the site's pictures, scripts and ads would just slow the tab
         override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
+            if (request.blockedByLocalOnly()) return blockedWebResponse()
             val uri = request.url
             val host = uri?.host?.lowercase()?.trimEnd('.').orEmpty()
             val isAwsWaf = uri?.scheme.equals("https", ignoreCase = true) && (host == "awswaf.com" || host.endsWith(".awswaf.com"))

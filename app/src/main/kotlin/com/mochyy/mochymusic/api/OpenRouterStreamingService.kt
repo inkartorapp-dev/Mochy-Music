@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.api
 
+import com.music.localonly.localOnly
+
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
@@ -21,7 +23,7 @@ import timber.log.Timber
 
 object OpenRouterStreamingService {
     private val client by lazy {
-        OkHttpClient.Builder()
+        OkHttpClient.Builder().localOnly()
             .dispatcher(com.mochyy.mochymusic.utils.AppProxy.dispatcher)
             .connectionPool(com.mochyy.mochymusic.utils.AppProxy.connectionPool)
             .followRedirects(false)

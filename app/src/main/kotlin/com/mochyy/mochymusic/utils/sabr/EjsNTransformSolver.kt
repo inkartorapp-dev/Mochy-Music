@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.utils.sabr
 
+import com.music.localonly.blockedWebResponse
+
+import com.music.localonly.blockedByLocalOnly
+
 import android.content.Context
 import android.net.Uri
 import android.webkit.ConsoleMessage
@@ -141,6 +145,7 @@ object EjsNTransformSolver {
                 override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean = true
 
                 override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse {
+                    if (request.blockedByLocalOnly()) return blockedWebResponse()
                     val uri = request.url
                     if (uri?.scheme == "https" && uri.host == VIRTUAL_HOST) {
                         val name = uri.path?.removePrefix("/")

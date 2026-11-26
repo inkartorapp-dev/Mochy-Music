@@ -175,6 +175,7 @@ class App : Application(), SingletonImageLoader.Factory {
     private suspend fun initializeSettings() {
         val settings = dataStore.data.first()
         com.mochyy.mochymusic.utils.OfflineMode.set(settings[OfflineModeKey] ?: false)
+        com.music.localonly.LocalOnly.enabled = settings[LocalOnlyModeKey] ?: true
         com.mochyy.mochymusic.utils.DataSaver.attach(this)
         val locale = AppLanguage.systemLocale(this)
         val languageTag = locale.language
@@ -226,6 +227,13 @@ class App : Application(), SingletonImageLoader.Factory {
                 .map { it[OfflineModeKey] ?: false }
                 .distinctUntilChanged()
                 .collect { com.mochyy.mochymusic.utils.OfflineMode.set(it) }
+        }
+
+        applicationScope.launch(Dispatchers.IO) {
+            dataStore.data
+                .map { it[LocalOnlyModeKey] ?: true }
+                .distinctUntilChanged()
+                .collect { com.music.localonly.LocalOnly.enabled = it }
         }
 
         applicationScope.launch(Dispatchers.IO) {

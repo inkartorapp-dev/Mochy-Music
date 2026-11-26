@@ -1,5 +1,7 @@
 package com.mochyy.mochymusic.utils
 
+import com.music.localonly.localOnly
+
 import android.net.ConnectivityManager
 import com.metrolist.innertubex.InnerTubeLogLevel
 import com.metrolist.innertubex.InnerTubeLogger
@@ -97,7 +99,7 @@ internal class InnerTubeXStreams(
     }
 
     private fun build(): Engine {
-        val http = HttpClient(OkHttp) {
+        val http = HttpClient(OkHttp) { localOnly()
             // innertubex checks each answer's status itself and retries what's worth retrying
             expectSuccess = false
             install(ContentNegotiation) {

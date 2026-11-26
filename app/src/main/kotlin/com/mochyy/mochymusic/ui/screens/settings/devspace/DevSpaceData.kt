@@ -116,6 +116,7 @@ object DevSpaceRepository {
     private class RateLimited : Exception()
 
     private fun get(path: String): Pair<String, String?> {
+        com.music.localonly.LocalOnly.check(Api + path)
         val c = URL(Api + path).openConnection() as HttpURLConnection
         c.connectTimeout = 8000
         c.readTimeout = 10000

@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.modules
 
+import com.music.localonly.localOnly
+
 import com.mochyy.mochymusic.module.ModuleFeature
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -27,7 +29,7 @@ data class CatalogModule(
 @Singleton
 class ModuleCatalog @Inject constructor() {
     private val client by lazy {
-        OkHttpClient.Builder()
+        OkHttpClient.Builder().localOnly()
             .dispatcher(com.mochyy.mochymusic.utils.AppProxy.dispatcher)
             .connectionPool(com.mochyy.mochymusic.utils.AppProxy.connectionPool)
             .connectTimeout(10, TimeUnit.SECONDS)

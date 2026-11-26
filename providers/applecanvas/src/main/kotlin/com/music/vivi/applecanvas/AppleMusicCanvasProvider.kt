@@ -1,5 +1,7 @@
 package com.mochyy.mochymusic.applecanvas
 
+import com.music.localonly.localOnly
+
 import com.mochyy.mochymusic.canvas.CanvasArtwork
 import com.mochyy.mochymusic.canvas.CanvasMatch
 import io.ktor.client.HttpClient
@@ -124,7 +126,7 @@ object AppleMusicCanvasProvider {
     }
 
     private val client by lazy {
-        HttpClient(OkHttp) {
+        HttpClient(OkHttp) { localOnly()
             install(ContentNegotiation) {
                 json(json)
 

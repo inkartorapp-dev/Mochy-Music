@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.backup
 
+import com.music.localonly.localOnly
+
 import com.mochyy.mochymusic.utils.await
 import okhttp3.MediaType
 import okhttp3.MediaType.Companion.toMediaType
@@ -20,7 +22,7 @@ internal object CloudHttp {
     val Json: MediaType = "application/json".toMediaType()
 
     val client: OkHttpClient by lazy {
-        OkHttpClient.Builder()
+        OkHttpClient.Builder().localOnly()
             .dispatcher(com.mochyy.mochymusic.utils.AppProxy.dispatcher)
             .connectionPool(com.mochyy.mochymusic.utils.AppProxy.connectionPool)
             .followSslRedirects(false)

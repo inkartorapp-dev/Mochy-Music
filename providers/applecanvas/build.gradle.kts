@@ -8,6 +8,7 @@ kotlin {
 }
 
 dependencies {
+    implementation(project(":providers:localonly"))
     implementation(project(":providers:canvas"))
     implementation(libs.ktor.client.core)
     implementation(libs.ktor.client.okhttp)

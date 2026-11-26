@@ -1,5 +1,7 @@
 package com.music.lrclib
 
+import com.music.localonly.localOnly
+
 import com.music.lrclib.models.Track
 import com.music.lrclib.models.bestMatchingFor
 import com.music.lrclib.models.bestMatchingForRelaxed
@@ -19,7 +21,7 @@ import kotlin.math.abs
 
 object LrcLib {
     private val client by lazy {
-        HttpClient(CIO) {
+        HttpClient(CIO) { localOnly()
             install(ContentNegotiation) {
                 json(
                     Json {

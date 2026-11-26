@@ -1,5 +1,7 @@
 package com.mochyy.mochymusic.eq.autoeq
 
+import com.music.localonly.localOnly
+
 import android.content.Context
 import android.net.Uri
 import com.mochyy.mochymusic.eq.data.ParametricEQ
@@ -57,7 +59,7 @@ class AutoEqRepository @Inject constructor(
     @ApplicationContext private val context: Context,
 ) {
     private val client by lazy {
-        OkHttpClient.Builder()
+        OkHttpClient.Builder().localOnly()
             .dispatcher(com.mochyy.mochymusic.utils.AppProxy.dispatcher)
             .connectionPool(com.mochyy.mochymusic.utils.AppProxy.connectionPool)
             .connectTimeout(12, TimeUnit.SECONDS)

@@ -2,6 +2,12 @@
 
 package com.mochyy.mochymusic.canvas
 
+import com.music.localonly.blockedWebResponse
+
+import com.music.localonly.blockedByLocalOnly
+
+import android.webkit.WebResourceResponse
+
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Bitmap
@@ -202,6 +208,9 @@ object SpotifyCanvasProvider {
                 CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
                 addJavascriptInterface(Bridge(done, currentUrl), BRIDGE)
                 webViewClient = object : WebViewClient() {
+                    override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? =
+                        if (request.blockedByLocalOnly()) blockedWebResponse() else super.shouldInterceptRequest(view, request)
+
                     override fun shouldOverrideUrlLoading(v: WebView, request: WebResourceRequest): Boolean {
                         return request.url?.scheme?.lowercase() != "https"
                     }

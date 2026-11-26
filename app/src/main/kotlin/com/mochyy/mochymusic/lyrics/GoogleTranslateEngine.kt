@@ -14,6 +14,8 @@
 
 package com.mochyy.mochymusic.lyrics
 
+import com.music.localonly.localOnly
+
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.client.plugins.HttpTimeout
@@ -50,7 +52,7 @@ object GoogleTranslateEngine {
     private val json = Json { ignoreUnknownKeys = true; isLenient = true }
 
     private val client by lazy {
-        HttpClient(OkHttp) {
+        HttpClient(OkHttp) { localOnly()
             expectSuccess = false
             install(HttpTimeout) {
                 requestTimeoutMillis = 15_000

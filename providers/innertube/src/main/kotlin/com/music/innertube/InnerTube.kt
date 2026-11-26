@@ -1,5 +1,7 @@
 package com.music.innertube
 
+import com.music.localonly.localOnly
+
 import com.music.innertube.models.Context
 import com.music.innertube.models.MediaInfo
 import com.music.innertube.models.ReturnYouTubeDislikeResponse
@@ -97,7 +99,7 @@ class InnerTube {
     var offline: Boolean = false
 
     @OptIn(ExperimentalSerializationApi::class)
-    private fun createClient() = HttpClient(OkHttp) {
+    private fun createClient() = HttpClient(OkHttp) { localOnly()
         expectSuccess = true
 
         install(ContentNegotiation) {

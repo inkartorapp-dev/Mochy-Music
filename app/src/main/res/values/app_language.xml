@@ -8,6 +8,8 @@
     <string name="settings_updates_notice">Disable app update notices</string>
     <string name="settings_updates_notice_desc">No popup will appear unless you open the updater</string>
     <string name="settings_offline_mode">Offline mode</string>
+    <string name="settings_local_only">Local only</string>
+    <string name="settings_local_only_desc">Only lyrics and metadata go online. Streaming, casting, cloud backup, sync, scrobbling and updates stay off.</string>
     <string name="settings_offline_mode_desc">Play downloaded music only</string>
     <string name="settings_data_saver">Data saver</string>
     <string name="settings_data_saver_desc">Lighter streams, and no canvas or video backgrounds</string>

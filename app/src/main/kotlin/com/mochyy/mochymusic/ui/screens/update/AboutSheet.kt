@@ -399,6 +399,7 @@ private suspend fun fetchContributors(): List<ContributorEntry> {
     return withContext(Dispatchers.IO) {
         runCatching {
             val url = URL("https://api.github.com/repos/$GithubOwner/$GithubRepo/contributors?per_page=30")
+            com.music.localonly.LocalOnly.check(url.toString())
             val conn =
                 (url.openConnection() as HttpURLConnection).apply {
                     connectTimeout = 8_000

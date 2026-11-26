@@ -1,5 +1,7 @@
 package com.mochyy.mochymusic.canvas
 
+import com.music.localonly.localOnly
+
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.engine.okhttp.OkHttp
@@ -29,7 +31,7 @@ object MonochromeAlbumCanvas {
     }
 
     private val client by lazy {
-        HttpClient(OkHttp) {
+        HttpClient(OkHttp) { localOnly()
             install(ContentNegotiation) { json(json) }
             install(HttpTimeout) {
                 connectTimeoutMillis = 15_000

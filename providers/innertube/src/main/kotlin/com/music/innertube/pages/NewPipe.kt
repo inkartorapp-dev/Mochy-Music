@@ -1,5 +1,7 @@
 package com.music.innertube
 
+import com.music.localonly.localOnly
+
 import com.music.innertube.models.YouTubeClient
 import com.music.innertube.models.response.PlayerResponse
 import io.ktor.http.URLBuilder
@@ -30,7 +32,7 @@ class NewPipeDownloaderImpl(
     proxyAuth: String? = null,
 ) : Downloader() {
     private val client =
-        OkHttpClient.Builder()
+        OkHttpClient.Builder().localOnly()
             .dns(object : Dns {
                 override fun lookup(hostname: String): List<InetAddress> {
                     val addresses = Dns.SYSTEM.lookup(hostname)

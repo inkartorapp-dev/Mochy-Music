@@ -1,5 +1,11 @@
 package com.mochyy.mochymusic.ui.screens.settings.importsync
 
+import com.music.localonly.blockedWebResponse
+
+import com.music.localonly.blockedByLocalOnly
+
+import android.webkit.WebResourceResponse
+
 import android.annotation.SuppressLint
 import android.graphics.Bitmap
 import android.webkit.CookieManager
@@ -271,6 +277,9 @@ fun YouTubeLoginWebContent(
                     CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
                     webViewClient =
                         object : WebViewClient() {
+                            override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? =
+                                if (request.blockedByLocalOnly()) blockedWebResponse() else super.shouldInterceptRequest(view, request)
+
                             override fun shouldOverrideUrlLoading(
                                 view: WebView,
                                 request: WebResourceRequest,

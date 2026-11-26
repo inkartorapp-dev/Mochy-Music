@@ -1,5 +1,7 @@
 package com.mochyy.mochymusic.betterlyrics
 
+import com.music.localonly.localOnly
+
 import com.mochyy.mochymusic.betterlyrics.models.TTMLResponse
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
@@ -16,7 +18,7 @@ import kotlinx.serialization.json.Json
 
 object BetterLyrics {
     private val client by lazy {
-        HttpClient(CIO) {
+        HttpClient(CIO) { localOnly()
             install(ContentNegotiation) {
                 json(
                     Json {

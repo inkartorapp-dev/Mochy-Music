@@ -34,6 +34,8 @@ include(":providers:directlyrics")
 include(":providers:musixmatch")
 include(":providers:genius")
 include(":providers:wikipedia")
+// the one gate for network calls in local-only mode, shared by the app and every provider
+include(":providers:localonly")
 
 // source modules built into mochy, the api every module is written against, and the bridge to a module that brings its own code in a zip
 include(":modules:api")

@@ -1390,6 +1390,8 @@ val YtVideoBackgroundLyricsSyncKey = booleanPreferencesKey("ytVideoBackgroundLyr
 val ForceYtBackdropBlur1500Key = booleanPreferencesKey("forceYtBackdropBlur1500")
 
 val OfflineModeKey = booleanPreferencesKey("offlineMode")
+// on: the app goes online only for lyrics and metadata (see providers/localonly)
+val LocalOnlyModeKey = booleanPreferencesKey("localOnlyMode")
 val DisableAiFilterKey = booleanPreferencesKey("disableAiFilter")
 val SetupImportCompletedKey = booleanPreferencesKey("setupImportCompleted")
 val HideLibraryImportBannerKey = booleanPreferencesKey("hideLibraryImportBanner")

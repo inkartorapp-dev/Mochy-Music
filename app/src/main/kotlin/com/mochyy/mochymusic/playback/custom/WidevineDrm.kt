@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.playback.custom
 
+import com.music.localonly.localOnly
+
 import androidx.media3.common.C
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.drm.DefaultDrmSessionManager
@@ -27,7 +29,7 @@ import java.util.concurrent.TimeUnit
 object WidevineDrm {
 
     private val client by lazy {
-        OkHttpClient.Builder()
+        OkHttpClient.Builder().localOnly()
             .dispatcher(com.mochyy.mochymusic.utils.AppProxy.dispatcher)
             .connectionPool(com.mochyy.mochymusic.utils.AppProxy.connectionPool)
             .connectTimeout(15, TimeUnit.SECONDS)

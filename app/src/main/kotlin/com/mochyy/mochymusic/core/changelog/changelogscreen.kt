@@ -140,6 +140,7 @@ fun ChangelogScreen(
                     }
                 } else {
                     val changelogUrl = URL("https://github.com/realidkroo/Mochy-Music/releases/download/$tag/changelog.json")
+                    com.music.localonly.LocalOnly.check(changelogUrl.toString())
                     val connection = changelogUrl.openConnection() as HttpURLConnection
                     connection.setRequestProperty("User-Agent", "Mochy-Changelog-App")
                     connection.setRequestProperty("Accept", "application/json")
@@ -213,6 +214,7 @@ fun ChangelogScreen(
         coroutineScope.launch(Dispatchers.IO) {
             try {
                 val releasesUrl = URL("https://api.github.com/repos/realidkroo/Mochy-Music/releases")
+                com.music.localonly.LocalOnly.check(releasesUrl.toString())
                 val connection = releasesUrl.openConnection() as HttpURLConnection
                 connection.setRequestProperty("User-Agent", "Mochy-Changelog-App")
                 connection.setRequestProperty("Accept", "application/vnd.github+json")

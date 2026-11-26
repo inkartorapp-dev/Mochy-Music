@@ -37,6 +37,7 @@ import com.mochyy.mochymusic.constants.LyricsOrderOverrideKey
 import com.mochyy.mochymusic.constants.LyricsProviderOrderKey
 import com.mochyy.mochymusic.constants.PreferredLyricsProvider
 import com.mochyy.mochymusic.constants.PreferredLyricsProviderKey
+import com.mochyy.mochymusic.constants.LocalOnlyModeKey
 import com.mochyy.mochymusic.constants.OfflineModeKey
 import com.mochyy.mochymusic.constants.PauseSearchHistoryKey
 import com.mochyy.mochymusic.constants.ProxyEnabledKey
@@ -182,12 +183,21 @@ private fun languageItem(): SettingsItem {
 
 @Composable
 private fun networkItems(navController: NavController): List<SettingsItem> {
+    val (localOnly, onLocalOnlyChange) = rememberPreference(LocalOnlyModeKey, defaultValue = true)
     val (offlineMode, onOfflineModeChange) = rememberPreference(OfflineModeKey, defaultValue = false)
     val (dataSaver, onDataSaverChange) = rememberPreference(DataSaverKey, defaultValue = false)
     val (dataSaverMobileOnly, onDataSaverMobileOnlyChange) = rememberPreference(DataSaverMobileOnlyKey, defaultValue = true)
     val (proxyOn) = rememberPreference(ProxyEnabledKey, defaultValue = false)
     val (proxyAddress) = rememberPreference(ProxyUrlKey, defaultValue = "")
     return listOf(
+        switchItem(
+            key = "Local only",
+            title = stringResource(R.string.settings_local_only),
+            description = stringResource(R.string.settings_local_only_desc),
+            icon = painterResource(R.drawable.lock),
+            checked = localOnly,
+            onCheckedChange = onLocalOnlyChange,
+        ),
         switchItem(
             key = "Offline mode",
             title = stringResource(R.string.settings_offline_mode),

@@ -1,5 +1,7 @@
 package com.music.simpmusic
 
+import com.music.localonly.localOnly
+
 import com.music.simpmusic.models.LyricsData
 import com.music.simpmusic.models.SimpMusicApiResponse
 import io.ktor.client.HttpClient
@@ -21,7 +23,7 @@ object SimpMusicLyrics {
     private const val FALLBACK_URL = "https://musicfy-yt-music-server.onrender.com/v1/"
 
     private val client by lazy {
-        HttpClient(CIO) {
+        HttpClient(CIO) { localOnly()
             install(ContentNegotiation) {
                 json(
                     Json {

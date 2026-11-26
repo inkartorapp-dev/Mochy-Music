@@ -1,5 +1,9 @@
 package com.mochyy.mochymusic.ui.screens.settings.importsync
 
+import com.music.localonly.blockedWebResponse
+
+import com.music.localonly.blockedByLocalOnly
+
 import android.view.ContextThemeWrapper
 import android.content.Context
 import android.view.ViewGroup
@@ -331,6 +335,7 @@ fun CaptureWebContent(
             }
 
             override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
+                if (request.blockedByLocalOnly()) return blockedWebResponse()
                 val url = request.url?.toString().orEmpty()
                 if (playerOrigins.isNotEmpty() && !isPlayerPage(url, playerOrigins)) return null
                 request.requestHeaders?.forEach { (name, value) ->

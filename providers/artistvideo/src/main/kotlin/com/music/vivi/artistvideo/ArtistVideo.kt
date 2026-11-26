@@ -1,5 +1,7 @@
 package com.mochyy.mochymusic.artistvideo
 
+import com.music.localonly.localOnly
+
 import android.view.TextureView
 import android.view.ViewGroup
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
@@ -37,7 +39,7 @@ import okhttp3.OkHttpClient
 import java.util.Locale
 
 private object ArtistVideoHttp {
-    val client: OkHttpClient by lazy { OkHttpClient.Builder().build() }
+    val client: OkHttpClient by lazy { OkHttpClient.Builder().localOnly().build() }
 }
 
 @Composable

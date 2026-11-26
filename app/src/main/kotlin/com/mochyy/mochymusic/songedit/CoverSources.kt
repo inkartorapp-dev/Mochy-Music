@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.songedit
 
+import com.music.localonly.localOnly
+
 import androidx.compose.runtime.Immutable
 import com.music.innertube.YouTube
 import com.music.innertube.models.SongItem
@@ -37,7 +39,7 @@ object CoverSources {
     private const val ModuleBudgetMs = 12_000L
 
     private val client by lazy {
-        OkHttpClient.Builder()
+        OkHttpClient.Builder().localOnly()
             .dispatcher(com.mochyy.mochymusic.utils.AppProxy.dispatcher)
             .connectionPool(com.mochyy.mochymusic.utils.AppProxy.connectionPool)
             .connectTimeout(8, TimeUnit.SECONDS)

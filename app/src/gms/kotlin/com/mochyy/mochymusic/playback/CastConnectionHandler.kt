@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.playback
 
+import com.music.localonly.LocalOnly
+
 import android.content.Context
 import android.net.Uri
 import androidx.compose.runtime.Stable
@@ -428,6 +430,8 @@ class CastConnectionHandler(
 
     // only while the device sheet is open: active discovery keeps the wifi radio busy
     fun startDiscovery() {
+        // local-only mode: no casting, so no receiver search and no connections
+        if (LocalOnly.enabled) return
         if (mediaRouter == null) initialize()
         val selector = routeSelector ?: return
         mediaRouter?.addCallback(selector, discoveryCallback, MediaRouter.CALLBACK_FLAG_REQUEST_DISCOVERY)
@@ -443,6 +447,7 @@ class CastConnectionHandler(
     }
 
     fun connectTo(id: String) {
+        if (LocalOnly.enabled) return
         getAvailableRoutes().firstOrNull { it.id == id }?.let(::connectToRoute)
     }
 

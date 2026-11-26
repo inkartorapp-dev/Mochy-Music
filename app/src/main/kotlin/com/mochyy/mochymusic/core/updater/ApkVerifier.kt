@@ -102,6 +102,7 @@ object ApkVerifier {
             if (!isAllowedUpdateUrl(current, allowNightlyLink)) {
                 throw SecurityException("Blocked untrusted update URL: $current")
             }
+            com.music.localonly.LocalOnly.check(current)
             val conn = (URL(current).openConnection() as HttpURLConnection).apply {
                 requestMethod = "GET"
                 connectTimeout = connectTimeoutMs

@@ -1,5 +1,7 @@
 package com.music.lastfm
 
+import com.music.localonly.localOnly
+
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.client.plugins.HttpTimeout
@@ -160,7 +162,7 @@ class Audioscrobbler(
         private const val USER_AGENT = "Mochy"
 
         private val client by lazy {
-            HttpClient(OkHttp) {
+            HttpClient(OkHttp) { localOnly()
                 install(HttpTimeout) {
                     connectTimeoutMillis = 15_000
                     requestTimeoutMillis = 30_000

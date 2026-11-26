@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.utils
 
+import com.music.localonly.localOnly
+
 import androidx.datastore.preferences.core.Preferences
 import com.mochyy.mochymusic.constants.ProxyEnabledKey
 import com.mochyy.mochymusic.constants.ProxyPasswordKey
@@ -50,7 +52,7 @@ object AppProxy {
 
     // shared base client so callers can use newBuilder() instead of allocating fresh pools and executors
     val sharedClient: OkHttpClient by lazy {
-        OkHttpClient.Builder()
+        OkHttpClient.Builder().localOnly()
             .dispatcher(dispatcher)
             .connectionPool(connectionPool)
             .followSslRedirects(false)

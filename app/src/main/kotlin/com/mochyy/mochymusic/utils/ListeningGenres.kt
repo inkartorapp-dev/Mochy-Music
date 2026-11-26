@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.utils
 
+import com.music.localonly.localOnly
+
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONObject
@@ -18,7 +20,7 @@ import java.util.concurrent.TimeUnit
 object ListeningGenres {
 
     private val client by lazy {
-        OkHttpClient.Builder()
+        OkHttpClient.Builder().localOnly()
             .dispatcher(AppProxy.dispatcher)
             .connectionPool(AppProxy.connectionPool)
             .connectTimeout(8, TimeUnit.SECONDS)

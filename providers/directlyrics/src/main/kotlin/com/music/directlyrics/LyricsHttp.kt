@@ -1,5 +1,7 @@
 package com.music.directlyrics
 
+import com.music.localonly.localOnly
+
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.client.plugins.HttpTimeout
@@ -18,7 +20,7 @@ internal val LyricsJson = Json {
 
 // one client for netease, qq music, deezer and lrc.red, some label their json as plain text or html so those are read as json too
 internal val lyricsHttp by lazy {
-    HttpClient(OkHttp) {
+    HttpClient(OkHttp) { localOnly()
         expectSuccess = true
         install(HttpTimeout) {
             connectTimeoutMillis = 5_000

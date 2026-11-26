@@ -1,5 +1,7 @@
 package com.mochyy.mochymusic.utils
 
+import com.music.localonly.localOnly
+
 import android.util.Log
 import com.mochyy.mochymusic.db.entities.ArtistEntity
 import com.mochyy.mochymusic.ui.utils.resize
@@ -17,7 +19,7 @@ object ArtistImageResolver {
     private const val TAG = "ArtistImageResolver"
 
     private val client by lazy {
-        OkHttpClient.Builder()
+        OkHttpClient.Builder().localOnly()
             .dispatcher(AppProxy.dispatcher)
             .connectionPool(AppProxy.connectionPool)
             .connectTimeout(10, TimeUnit.SECONDS)

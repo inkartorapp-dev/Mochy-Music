@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.ui.screens.search.suggestions
 
+import com.music.localonly.localOnly
+
 import android.util.Log
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -13,7 +15,7 @@ object AppleMusicScraper {
     private const val TAG = "AppleMusicScraper"
 
     private val client by lazy {
-        OkHttpClient.Builder()
+        OkHttpClient.Builder().localOnly()
             .dispatcher(com.mochyy.mochymusic.utils.AppProxy.dispatcher)
             .connectionPool(com.mochyy.mochymusic.utils.AppProxy.connectionPool)
             .connectTimeout(15, TimeUnit.SECONDS)

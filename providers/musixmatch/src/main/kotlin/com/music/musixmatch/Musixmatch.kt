@@ -1,5 +1,7 @@
 package com.music.musixmatch
 
+import com.music.localonly.localOnly
+
 import android.content.Context
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -41,7 +43,7 @@ object Musixmatch {
     private val json = Json { ignoreUnknownKeys = true; isLenient = true }
 
     private val client by lazy {
-        OkHttpClient.Builder()
+        OkHttpClient.Builder().localOnly()
             .connectTimeout(8, TimeUnit.SECONDS)
             .readTimeout(12, TimeUnit.SECONDS)
             .followRedirects(true)
@@ -52,7 +54,7 @@ object Musixmatch {
     // indonesian isps send duckduckgo to a block page; cloudflare's dns over https still knows where it really is
     private val searchDns by lazy {
         val overHttps = DnsOverHttps.Builder()
-            .client(OkHttpClient.Builder().connectTimeout(5, TimeUnit.SECONDS).build())
+            .client(OkHttpClient.Builder().localOnly().connectTimeout(5, TimeUnit.SECONDS).build())
             .url("https://1.1.1.1/dns-query".toHttpUrl())
             .includeIPv6(false)
             .build()

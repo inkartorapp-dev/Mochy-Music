@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.importer
 
+import com.music.localonly.localOnly
+
 import com.music.innertube.YouTube
 import com.music.innertube.models.Artist
 import com.music.innertube.utils.completed
@@ -35,7 +37,7 @@ object LinkImporter {
     internal val json = Json { ignoreUnknownKeys = true; isLenient = true }
 
     private val client by lazy {
-        HttpClient(OkHttp) {
+        HttpClient(OkHttp) { localOnly()
             install(HttpTimeout) {
                 connectTimeoutMillis = 15_000
                 requestTimeoutMillis = 30_000

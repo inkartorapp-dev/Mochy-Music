@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.modules
 
+import com.music.localonly.localOnly
+
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
@@ -145,7 +147,7 @@ class ModuleRegistry @Inject constructor(
     private val updates by lazy { ModuleUpdates(prefs, sandboxClient) }
 
     private val client by lazy {
-        OkHttpClient.Builder()
+        OkHttpClient.Builder().localOnly()
             .dispatcher(com.mochyy.mochymusic.utils.AppProxy.dispatcher)
             .connectionPool(com.mochyy.mochymusic.utils.AppProxy.connectionPool)
             .connectTimeout(12, TimeUnit.SECONDS)

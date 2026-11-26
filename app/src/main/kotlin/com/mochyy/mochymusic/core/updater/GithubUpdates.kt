@@ -148,6 +148,7 @@ suspend fun getPreviousRelease(channel: UpdateChannel, force: Boolean = false): 
 
 private suspend fun fetchReleases(): Result<List<ParsedRelease>> = withContext(Dispatchers.IO) {
     runCatching {
+        com.music.localonly.LocalOnly.check(ReleasesApi)
         val connection = (URL(ReleasesApi).openConnection() as HttpURLConnection).apply {
             connectTimeout = 12_000
             readTimeout = 12_000

@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.importer.account
 
+import com.music.localonly.localOnly
+
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.client.plugins.HttpTimeout
@@ -22,7 +24,7 @@ internal object AccountHttp {
     val json = Json { ignoreUnknownKeys = true; isLenient = true }
 
     private val client by lazy {
-        HttpClient(OkHttp) {
+        HttpClient(OkHttp) { localOnly()
             engine {
                 config {
                     followSslRedirects(false)

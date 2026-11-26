@@ -1,5 +1,7 @@
 package com.music.shazamkit
 
+import com.music.localonly.localOnly
+
 import com.music.shazamkit.models.RecognitionResult
 import com.music.shazamkit.models.ShazamRequestJson
 import com.music.shazamkit.models.ShazamResponseJson
@@ -60,7 +62,7 @@ object Shazam {
     private var isProcessingQueue = false
 
     private val client by lazy {
-        HttpClient(CIO) {
+        HttpClient(CIO) { localOnly()
             install(ContentNegotiation) {
                 json(
                     Json {

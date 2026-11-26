@@ -2,6 +2,8 @@
 
 package com.mochyy.mochymusic.playback
 
+import com.music.localonly.LocalOnly
+
 import android.content.Context
 import androidx.compose.runtime.Stable
 import androidx.media3.common.Player
@@ -100,11 +102,16 @@ class CastConnectionHandler(
     fun currentPositionNow(): Long = renderer?.positionNow() ?: _castPosition.value
 
     // only while the device sheet is open: searching keeps the wifi radio busy
-    fun startDiscovery() = discovery.start()
+    // local-only mode: no casting, so no receiver search and no connections
+    fun startDiscovery() {
+        if (LocalOnly.enabled) return
+        discovery.start()
+    }
 
     fun stopDiscovery() = discovery.stop()
 
     fun connectTo(id: String) {
+        if (LocalOnly.enabled) return
         val receiver = discovery.found.value.firstOrNull { it.id == id } ?: return
         scope.launch {
             if (renderer != null) endSession(stopReceiver = true)

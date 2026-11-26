@@ -1,5 +1,7 @@
 package com.music.innertube
 
+import com.music.localonly.localOnly
+
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.client.plugins.HttpTimeout
@@ -24,7 +26,7 @@ object NetworkConfig {
     fun createOptimizedHttpClient(
         cacheDir: File? = null,
         enableCache: Boolean = true
-    ): HttpClient = HttpClient(OkHttp) {
+    ): HttpClient = HttpClient(OkHttp) { localOnly()
         expectSuccess = true
 
         install(ContentNegotiation) {

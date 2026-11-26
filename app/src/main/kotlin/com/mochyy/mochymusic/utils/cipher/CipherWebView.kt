@@ -2,6 +2,10 @@
 
 package com.mochyy.mochymusic.utils.cipher
 
+import com.music.localonly.blockedWebResponse
+
+import com.music.localonly.blockedByLocalOnly
+
 import android.content.Context
 import android.webkit.ConsoleMessage
 import android.webkit.JavascriptInterface
@@ -60,6 +64,7 @@ class CipherWebView private constructor(
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean = true
 
             override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse {
+                if (request.blockedByLocalOnly()) return blockedWebResponse()
                 if (request.url?.toString() == "$VIRTUAL_ORIGIN/player.js") {
                     return WebResourceResponse(
                         "application/javascript",

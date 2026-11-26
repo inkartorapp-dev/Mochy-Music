@@ -136,6 +136,7 @@ class OnboardingViewModel @Inject constructor(
         // YouTube serves tiny avatars unless asked for a size
         val sized = url.replace(Regex("=s\\d+(-[^&]*)?$"), "=s512")
         try {
+            com.music.localonly.LocalOnly.check(sized)
             val connection = (URL(sized).openConnection() as HttpURLConnection).apply {
                 connectTimeout = 10_000
                 readTimeout = 15_000

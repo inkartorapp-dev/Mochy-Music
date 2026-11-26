@@ -1,5 +1,7 @@
 package com.music.paxsenix
 
+import com.music.localonly.localOnly
+
 import android.content.Context
 import com.music.paxsenix.models.LyricsResponse
 import com.music.paxsenix.models.SearchResponse
@@ -46,7 +48,7 @@ object Paxsenix {
 
             Timber.d("Initializing Paxsenix with version: $appVersion")
 
-            client = HttpClient(CIO) {
+            client = HttpClient(CIO) { localOnly()
                 install(HttpTimeout) {
                     requestTimeoutMillis = 5_000
                     connectTimeoutMillis = 4_000
