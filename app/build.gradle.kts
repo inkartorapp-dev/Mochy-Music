@@ -65,7 +65,11 @@ extensions.configure<ApplicationExtension> {
                 file("keystore/release.keystore").inputStream().use { ks.load(it, System.getenv("STORE_PASSWORD").toCharArray()) }
                 val cert = ks.getCertificate(System.getenv("KEY_ALIAS"))
                 MessageDigest.getInstance("SHA-256").digest(cert.encoded)
-            }.getOrDefault(ByteArray(0))
+            }.getOrElse { error ->
+                // the official-signature check turns off when this is empty, so on CI a bad keystore must stop the build
+                if (System.getenv("CI") == "true") throw GradleException("Release keystore could not be read, so the signature check cannot be set up: ${error.message}", error)
+                ByteArray(0)
+            }
             else -> (localProperties.getProperty("OFFICIAL_SIGNING_CERT_SHA256") ?: System.getenv("OFFICIAL_SIGNING_CERT_SHA256") ?: "")
                 .trim().replace(":", "").lowercase()
                 .takeIf { it.length == 64 && it.all { c -> c in '0'..'9' || c in 'a'..'f' } }
