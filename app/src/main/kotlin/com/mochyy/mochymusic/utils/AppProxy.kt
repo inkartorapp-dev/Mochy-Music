@@ -3,7 +3,6 @@
 package com.mochyy.mochymusic.utils
 
 import com.music.localonly.localOnly
-
 import androidx.datastore.preferences.core.Preferences
 import com.mochyy.mochymusic.constants.ProxyEnabledKey
 import com.mochyy.mochymusic.constants.ProxyPasswordKey

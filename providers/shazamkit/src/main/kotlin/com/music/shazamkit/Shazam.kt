@@ -1,7 +1,5 @@
 package com.music.shazamkit
-
 import com.music.localonly.localOnly
-
 import com.music.shazamkit.models.RecognitionResult
 import com.music.shazamkit.models.ShazamRequestJson
 import com.music.shazamkit.models.ShazamResponseJson

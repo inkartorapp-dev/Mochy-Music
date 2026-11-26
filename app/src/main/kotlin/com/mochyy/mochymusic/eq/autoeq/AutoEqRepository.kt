@@ -1,7 +1,5 @@
 package com.mochyy.mochymusic.eq.autoeq
-
 import com.music.localonly.localOnly
-
 import android.content.Context
 import android.net.Uri
 import com.mochyy.mochymusic.eq.data.ParametricEQ

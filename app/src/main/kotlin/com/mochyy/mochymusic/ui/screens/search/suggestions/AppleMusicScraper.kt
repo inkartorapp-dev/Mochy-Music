@@ -3,7 +3,6 @@
 package com.mochyy.mochymusic.ui.screens.search.suggestions
 
 import com.music.localonly.localOnly
-
 import android.util.Log
 import okhttp3.OkHttpClient
 import okhttp3.Request

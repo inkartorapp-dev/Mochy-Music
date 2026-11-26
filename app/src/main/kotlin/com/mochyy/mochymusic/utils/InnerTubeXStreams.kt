@@ -1,7 +1,5 @@
 package com.mochyy.mochymusic.utils
-
 import com.music.localonly.localOnly
-
 import android.net.ConnectivityManager
 import com.metrolist.innertubex.InnerTubeLogLevel
 import com.metrolist.innertubex.InnerTubeLogger

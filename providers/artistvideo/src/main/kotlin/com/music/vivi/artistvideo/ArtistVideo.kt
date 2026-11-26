@@ -1,7 +1,5 @@
 package com.mochyy.mochymusic.artistvideo
-
 import com.music.localonly.localOnly
-
 import android.view.TextureView
 import android.view.ViewGroup
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT

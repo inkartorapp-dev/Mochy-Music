@@ -1,7 +1,5 @@
 package com.music.paxsenix
-
 import com.music.localonly.localOnly
-
 import android.content.Context
 import com.music.paxsenix.models.LyricsResponse
 import com.music.paxsenix.models.SearchResponse

@@ -1,7 +1,5 @@
 package com.mochyy.mochymusic.utils
-
 import com.music.localonly.localOnly
-
 import android.util.Log
 import com.mochyy.mochymusic.db.entities.ArtistEntity
 import com.mochyy.mochymusic.ui.utils.resize
